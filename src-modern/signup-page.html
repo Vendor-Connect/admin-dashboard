@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Sign Up - StreetMitra Admin</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+  <style>
+    :root{ --bg-1:#f5f7ff; --bg-2:#eef2ff; --card-bg:#ffffff; --muted:#6b7280; --accent1:#334155; --accent2:#475569; }
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:'Inter',sans-serif;background:linear-gradient(180deg,var(--bg-1),var(--bg-2));min-height:100vh;display:flex;align-items:center;justify-content:center;color:#0f172a}
+    .card{background:var(--card-bg);padding:1.75rem;border-radius:12px;width:100%;max-width:520px;box-shadow:0 10px 30px rgba(15,23,42,0.06);border:1px solid rgba(15,23,42,0.04)}
+    .card h2{font-size:1.375rem;margin-bottom:0.25rem}
+    .card p{color:var(--muted);margin-bottom:1rem}
+    .form-group{margin-bottom:1rem}
+    .form-label{display:block;margin-bottom:0.5rem;font-weight:600}
+    .form-control{width:100%;padding:0.75rem;border-radius:8px;border:1px solid rgba(15,23,42,0.08);font-size:0.95rem}
+    .form-control:focus{outline:none;box-shadow:0 8px 20px rgba(15,23,42,0.06);border-color:rgba(99,102,241,0.35)}
+    .invalid-feedback{display:block;color:#ef4444;font-size:0.9rem;margin-top:0.35rem}
+    .btn{padding:0.75rem 1rem;border-radius:8px;background:linear-gradient(135deg,#6366f1,#8b5cf6);color:#fff;border:none;width:100%;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+    .btn:disabled{opacity:0.8;cursor:not-allowed}
+    .btn-google-primary{background:linear-gradient(135deg,#ffffff,#f8fafc);color:#0f172a;border:1px solid rgba(15,23,42,0.06);box-shadow:none}
+    .btn-google-primary img{height:18px}
+    .small{font-size:0.9rem;color:var(--muted);margin-top:0.75rem;text-align:center}
+    .divider{display:flex;align-items:center;margin:14px 0;color:#9ca3af}
+    .divider::before,.divider::after{content:'';flex:1;height:1px;background:#e6e9f2}
+    .divider span{padding:0 12px}
+    @media(max-width:576px){.card{padding:1rem}}
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2 style="margin-top:0;">Create an account</h2>
+    <p style="color:#6b7280;">Fill in the details to create your admin account</p>
+
+    <div id="signupAlert" class="alert" style="display:none;"></div>
+    <form id="signupForm" novalidate>
+      <div class="form-group">
+        <label class="form-label" for="su-email">Email</label>
+        <input id="su-email" type="email" class="form-control" placeholder="you@example.com" required>
+        <div class="invalid-feedback"></div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="su-password">Password</label>
+        <input id="su-password" type="password" class="form-control" placeholder="At least 6 characters" required>
+        <div class="invalid-feedback"></div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="su-password-confirm">Confirm Password</label>
+        <input id="su-password-confirm" type="password" class="form-control" placeholder="Confirm password" required>
+        <div class="invalid-feedback"></div>
+      </div>
+
+      <button type="submit" class="btn" id="btnCreate">Create account <span id="createSpinner" style="display:none; margin-left:6px;" class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span></button>
+    </form>
+
+    <!-- Social sign-up (moved below form and styled like primary) -->
+    <div style="margin-top:14px;">
+      <div class="divider" style="margin-bottom:12px;"><span>or create account with</span></div>
+      <button id="btnGoogleSignup" type="button" class="btn-google-primary" style="display:flex; align-items:center; justify-content:center; gap:10px; padding:0.7rem 1rem; border-radius:8px;">
+        <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="Google"> Create account with Google
+        <span id="googleSignupSpinner" class="spinner-border spinner-border-sm" role="status" aria-hidden="true" style="display:none; margin-left:8px"></span>
+      </button>
+    </div>
+    </form>
+
+    <div class="small">Already have an account? <a href="./login-page.html" style="color:#111827; font-weight:700;">Sign in</a></div>
+  </div>
+
+  <script type="module" src="/scripts/signup.js"></script>
+</body>
+</html>

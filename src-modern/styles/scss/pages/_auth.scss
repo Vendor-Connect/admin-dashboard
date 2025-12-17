@@ -1,0 +1,355 @@
+// ==========================================================================
+// Login Page Styles
+// ==========================================================================
+
+.login-page {
+  min-height: 100vh;
+  background: $gradient-primary;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: $font-family-sans-serif;
+}
+
+.login-container {
+  width: 100%;
+  max-width: 480px;
+  padding: 2rem 1rem;
+}
+
+.login-wrapper {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border-radius: $border-radius-xl;
+  box-shadow: $box-shadow-xl;
+  padding: 3rem 2.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.login-header {
+  margin-bottom: 2rem;
+
+  .mb-3 {
+    margin-bottom: 1rem !important;
+  }
+
+  h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    color: $primary;
+    margin-bottom: 0.5rem;
+  }
+
+  p {
+    color: $gray-600;
+    font-size: 1rem;
+    margin-bottom: 0;
+  }
+}
+
+.login-form-card {
+  .form-label {
+    font-weight: 600;
+    color: $gray-700;
+    margin-bottom: 0.5rem;
+  }
+
+  .input-group-text {
+    background-color: $gray-50;
+    border-color: $gray-200;
+    color: $gray-600;
+  }
+
+  .form-control {
+    border-radius: $border-radius-sm;
+    border: 2px solid $gray-200;
+    padding: 0.75rem 1rem;
+    font-size: 0.95rem;
+    transition: $transition-base;
+
+    &:focus {
+      border-color: $primary;
+      box-shadow: 0 0 0 0.2rem rgba($primary, 0.25);
+    }
+
+    &::placeholder {
+      color: $gray-400;
+    }
+  }
+
+  .btn {
+    border-radius: $border-radius-sm;
+    padding: 0.75rem 1.5rem;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: $transition-base;
+
+    &.btn-primary {
+      background: $gradient-primary;
+      border: none;
+
+      &:hover {
+        transform: translateY(-1px);
+        box-shadow: $box-shadow-lg;
+      }
+
+      &:disabled {
+        opacity: 0.7;
+        transform: none;
+      }
+    }
+
+    &.btn-outline-secondary {
+      border-color: $gray-300;
+      color: $gray-700;
+
+      &:hover {
+        background-color: $gray-50;
+        border-color: $gray-400;
+        color: $gray-800;
+      }
+    }
+  }
+
+  .form-check {
+    .form-check-input {
+      border-radius: 0.25rem;
+      border-color: $gray-300;
+
+      &:checked {
+        background-color: $primary;
+        border-color: $primary;
+      }
+
+      &:focus {
+        box-shadow: 0 0 0 0.2rem rgba($primary, 0.25);
+      }
+    }
+
+    .form-check-label {
+      color: $gray-600;
+      font-size: 0.9rem;
+    }
+  }
+
+  .text-decoration-none {
+    color: $primary;
+    font-weight: 500;
+
+    &:hover {
+      color: darken($primary, 10%);
+    }
+  }
+
+  .alert {
+    border-radius: $border-radius-sm;
+    border: none;
+    font-size: 0.9rem;
+  }
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  margin: 2rem 0;
+
+  &::before,
+  &::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background-color: $gray-200;
+  }
+
+  .divider-text {
+    padding: 0 1rem;
+    color: $gray-500;
+    font-size: 0.9rem;
+    font-weight: 500;
+    background-color: rgba(255, 255, 255, 0.95);
+  }
+}
+
+.login-footer {
+  margin-top: 2rem;
+  text-align: center;
+
+  p {
+    color: $gray-500;
+    font-size: 0.85rem;
+    margin-bottom: 0;
+  }
+}
+
+// Modal Styles
+.modal-content {
+  border-radius: $border-radius-lg;
+  border: none;
+  box-shadow: $box-shadow-xl;
+}
+
+.modal-header {
+  border-bottom: 1px solid $gray-100;
+  padding: 1.5rem 2rem;
+
+  .modal-title {
+    font-weight: 600;
+    color: $gray-800;
+  }
+
+  .btn-close {
+    margin: 0;
+  }
+}
+
+.modal-body {
+  padding: 2rem;
+
+  .form-label {
+    font-weight: 600;
+    color: $gray-700;
+    margin-bottom: 0.5rem;
+  }
+
+  .form-control {
+    border-radius: $border-radius-sm;
+    border: 2px solid $gray-200;
+    padding: 0.75rem 1rem;
+    font-size: 0.95rem;
+    transition: $transition-base;
+
+    &:focus {
+      border-color: $primary;
+      box-shadow: 0 0 0 0.2rem rgba($primary, 0.25);
+    }
+  }
+
+  .btn {
+    border-radius: $border-radius-sm;
+    padding: 0.75rem 1.5rem;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: $transition-base;
+
+    &.btn-primary {
+      background: $gradient-primary;
+      border: none;
+
+      &:hover {
+        transform: translateY(-1px);
+        box-shadow: $box-shadow-lg;
+      }
+
+      &:disabled {
+        opacity: 0.7;
+        transform: none;
+      }
+    }
+  }
+
+  .form-check {
+    .form-check-input {
+      border-radius: 0.25rem;
+      border-color: $gray-300;
+
+      &:checked {
+        background-color: $primary;
+        border-color: $primary;
+      }
+
+      &:focus {
+        box-shadow: 0 0 0 0.2rem rgba($primary, 0.25);
+      }
+    }
+
+    .form-check-label {
+      color: $gray-600;
+      font-size: 0.9rem;
+    }
+  }
+}
+
+// Responsive Design
+@media (max-width: 576px) {
+  .login-container {
+    padding: 1rem;
+  }
+
+  .login-wrapper {
+    padding: 2rem 1.5rem;
+  }
+
+  .login-header h1 {
+    font-size: 1.75rem;
+  }
+
+  .modal-body {
+    padding: 1.5rem;
+  }
+}
+
+// Dark theme support
+[data-bs-theme="dark"] {
+  .login-wrapper {
+    background: rgba(30, 41, 59, 0.95);
+    border-color: rgba(255, 255, 255, 0.1);
+  }
+
+  .login-header h1 {
+    color: $dark-color;
+  }
+
+  .login-header p {
+    color: $dark-text-muted;
+  }
+
+  .form-label {
+    color: $dark-color;
+  }
+
+  .form-control {
+    background-color: $dark-bg;
+    border-color: $dark-border-color;
+    color: $dark-color;
+
+    &::placeholder {
+      color: $dark-text-muted;
+    }
+  }
+
+  .input-group-text {
+    background-color: $gray-700;
+    border-color: $dark-border-color;
+    color: $dark-text-muted;
+  }
+
+  .form-check-label {
+    color: $dark-text-muted;
+  }
+
+  .text-decoration-none {
+    color: $dark-primary;
+  }
+
+  .divider-text {
+    color: $dark-text-muted;
+    background-color: rgba(30, 41, 59, 0.95);
+  }
+
+  .login-footer p {
+    color: $dark-text-muted;
+  }
+
+  .modal-content {
+    background-color: $dark-bg;
+    color: $dark-color;
+  }
+
+  .modal-header {
+    border-color: $dark-border-color;
+  }
+
+  .modal-title {
+    color: $dark-color;
+  }
+}

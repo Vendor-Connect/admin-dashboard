@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+    <!-- Meta Tags -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Sign Up - Modern Bootstrap Admin Template">
+    <meta name="keywords" content="bootstrap, admin, dashboard, signup, registration">
+    <meta name="author" content="Bootstrap Admin Template">
+
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:title" content="Sign Up - Modern Bootstrap Admin Template">
+    <meta property="og:description" content="Create your account to access the admin dashboard">
+    <meta property="og:type" content="website">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="/assets/icons/favicon.svg">
+    <link rel="icon" type="image/png" href="/assets/icons/favicon.png">
+
+    <!-- Preconnect to external domains -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Title -->
+    <title>Sign Up - StreetMitra Admin</title>
+
+    <!-- Theme Color -->
+    <meta name="theme-color" content="#6366f1">
+
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="/manifest.json">
+</head>
+
+<body data-page="signup" class="signup-page">
+    <!-- Signup Container -->
+    <div class="signup-container">
+        <div class="signup-wrapper">
+            <!-- Logo Section -->
+            <div class="signup-header text-center mb-5">
+                <img src="/assets/images/carrot-logo.svg" alt="Logo" height="60" class="mb-3">
+                <h1 class="h3 mb-2 fw-bold text-primary">Create Account</h1>
+                <p class="text-muted">Join us today and get started</p>
+            </div>
+
+            <!-- Signup Form -->
+            <div class="signup-form-card">
+                <form x-data="signupForm" @submit.prevent="handleSignup()">
+                    <!-- First Name Field -->
+                    <div class="mb-3">
+                        <label for="firstName" class="form-label">First Name</label>
+                        <div class="input-group">
+                            <span class="input-group-text">
+                                <i class="bi bi-person"></i>
+                            </span>
+                            <input type="text"
+                                   class="form-control"
+                                   id="firstName"
+                                   x-model="form.firstName"
+                                   placeholder="Enter your first name"
+                                   required
+                                   @input="clearError('firstName')">
+                        </div>
+                        <div x-show="errors.firstName" class="invalid-feedback d-block" x-text="errors.firstName"></div>
+                    </div>
+
+                    <!-- Last Name Field -->
+                    <div class="mb-3">
+                        <label for="lastName" class="form-label">Last Name</label>
+                        <div class="input-group">
+                            <span class="input-group-text">
+                                <i class="bi bi-person"></i>
+                            </span>
+                            <input type="text"
+                                   class="form-control"
+                                   id="lastName"
+                                   x-model="form.lastName"
+                                   placeholder="Enter your last name"
+                                   required
+                                   @input="clearError('lastName')">
+                        </div>
+                        <div x-show="errors.lastName" class="invalid-feedback d-block" x-text="errors.lastName"></div>
+                    </div>
+
+                    <!-- Phone Number Field -->
+                    <div class="mb-3">
+                        <label for="phoneNumber" class="form-label">Phone Number</label>
+                        <div class="input-group">
+                            <span class="input-group-text">
+                                <i class="bi bi-telephone"></i>
+                            </span>
+                            <input type="tel"
+                                   class="form-control"
+                                   id="phoneNumber"
+                                   x-model="form.phoneNumber"
+                                   placeholder="Enter your phone number"
+                                   required
+                                   @input="clearError('phoneNumber')">
+                        </div>
+                        <div x-show="errors.phoneNumber" class="invalid-feedback d-block" x-text="errors.phoneNumber"></div>
+                    </div>
+
+                    <!-- Password Field -->
+                    <div class="mb-3">
+                        <label for="signupPassword" class="form-label">Password</label>
+                        <div class="input-group">
+                            <span class="input-group-text">
+                                <i class="bi bi-lock"></i>
+                            </span>
+                            <input type="password"
+                                   class="form-control"
+                                   id="signupPassword"
+                                   x-model="form.password"
+                                   placeholder="Create a password"
+                                   required
+                                   @input="clearError('password')">
+                            <button class="btn btn-outline-secondary"
+                                    type="button"
+                                    @click="togglePasswordVisibility()">
+                                <i class="bi" :class="showPassword ? 'bi-eye-slash' : 'bi-eye'"></i>
+                            </button>
+                        </div>
+                        <div x-show="errors.password" class="invalid-feedback d-block" x-text="errors.password"></div>
+                    </div>
+
+                    <!-- Confirm Password Field -->
+                    <div class="mb-3">
+                        <label for="confirmPassword" class="form-label">Confirm Password</label>
+                        <div class="input-group">
+                            <span class="input-group-text">
+                                <i class="bi bi-lock"></i>
+                            </span>
+                            <input type="password"
+                                   class="form-control"
+                                   id="confirmPassword"
+                                   x-model="form.confirmPassword"
+                                   placeholder="Confirm your password"
+                                   required
+                                   @input="clearError('confirmPassword')">
+                        </div>
+                        <div x-show="errors.confirmPassword" class="invalid-feedback d-block" x-text="errors.confirmPassword"></div>
+                    </div>
+
+                    <!-- Terms and Conditions -->
+                    <div class="mb-4">
+                        <div class="form-check">
+                            <input class="form-check-input"
+                                   type="checkbox"
+                                   id="agreeTerms"
+                                   x-model="form.agreeTerms"
+                                   required>
+                            <label class="form-check-label" for="agreeTerms">
+                                I agree to the <a href="#" class="text-decoration-none">Terms of Service</a> and <a href="#" class="text-decoration-none">Privacy Policy</a>
+                            </label>
+                        </div>
+                        <div x-show="errors.agreeTerms" class="invalid-feedback d-block" x-text="errors.agreeTerms"></div>
+                    </div>
+
+                    <!-- Signup Button -->
+                    <button type="submit"
+                            class="btn btn-primary w-100 mb-3"
+                            :disabled="isSubmitting">
+                        <span x-show="!isSubmitting">
+                            <i class="bi bi-person-plus me-2"></i>
+                            Create Account
+                        </span>
+                        <span x-show="isSubmitting">
+                            <i class="bi bi-hourglass me-2"></i>
+                            Creating account...
+                        </span>
+                    </button>
+
+                    <!-- Error Message -->
+                    <div x-show="generalError" class="alert alert-danger" x-text="generalError"></div>
+                </form>
+
+                <!-- Social Signup Options -->
+                <div class="text-center mb-4">
+                    <div class="divider">
+                        <span class="divider-text">or continue with</span>
+                    </div>
+                </div>
+
+                <div class="d-grid gap-2 mb-4">
+                    <button class="btn btn-outline-secondary" @click="signupWithGoogle()">
+                        <i class="bi bi-google me-2"></i>
+                        Continue with Google
+                    </button>
+                    <button class="btn btn-outline-secondary" @click="signupWithMicrosoft()">
+                        <i class="bi bi-microsoft me-2"></i>
+                        Continue with Microsoft
+                    </button>
+                </div>
+
+                <!-- Sign In Link -->
+                <div class="text-center">
+                    <p class="mb-0">Already have an account?
+                        <a href="./login.html" class="text-decoration-none fw-bold">Sign in</a>
+                    </p>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <div class="signup-footer text-center mt-4">
+                <p class="text-muted small mb-0">
+
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script type="module" src="/scripts/main.js"></script>
+    <script>
+        document.addEventListener('alpine:init', () => {
+            // Signup Form Component
+            Alpine.data('signupForm', () => ({
+                form: {
+                    firstName: '',
+                    lastName: '',
+                    phoneNumber: '',
+                    password: '',
+                    confirmPassword: '',
+                    agreeTerms: false
+                },
+                errors: {},
+                generalError: '',
+                isSubmitting: false,
+                showPassword: false,
+
+                togglePasswordVisibility() {
+                    this.showPassword = !this.showPassword;
+                    const passwordInput = document.getElementById('signupPassword');
+                    const confirmPasswordInput = document.getElementById('confirmPassword');
+                    passwordInput.type = this.showPassword ? 'text' : 'password';
+                    confirmPasswordInput.type = this.showPassword ? 'text' : 'password';
+                },
+
+                clearError(field) {
+                    if (this.errors[field]) {
+                        this.errors[field] = '';
+                        this.generalError = '';
+                    }
+                },
+
+                validateForm() {
+                    this.errors = {};
+                    this.generalError = '';
+
+                    if (!this.form.firstName.trim()) {
+                        this.errors.firstName = 'First name is required';
+                    }
+
+                    if (!this.form.lastName.trim()) {
+                        this.errors.lastName = 'Last name is required';
+                    }
+
+                    if (!this.form.phoneNumber.trim()) {
+                        this.errors.phoneNumber = 'Phone number is required';
+                    } else if (!/^[\+]?[1-9][\d]{0,15}$/.test(this.form.phoneNumber.replace(/[\s\-\(\)]/g, ''))) {
+                        this.errors.phoneNumber = 'Please enter a valid phone number';
+                    }
+
+                    if (!this.form.password) {
+                        this.errors.password = 'Password is required';
+                    } else if (this.form.password.length < 8) {
+                        this.errors.password = 'Password must be at least 8 characters long';
+                    }
+
+                    if (!this.form.confirmPassword) {
+                        this.errors.confirmPassword = 'Please confirm your password';
+                    } else if (this.form.password !== this.form.confirmPassword) {
+                        this.errors.confirmPassword = 'Passwords do not match';
+                    }
+
+                    if (!this.form.agreeTerms) {
+                        this.errors.agreeTerms = 'You must agree to the terms and conditions';
+                    }
+
+                    return Object.keys(this.errors).length === 0;
+                },
+
+                async handleSignup() {
+                    if (!this.validateForm()) {
+                        return;
+                    }
+
+                    this.isSubmitting = true;
+
+                    try {
+                        // Simulate API call
+                        await new Promise(resolve => setTimeout(resolve, 2000));
+
+                        // For demo purposes, accept any valid form data
+                        // In a real app, this would create the user account
+
+                        // Show success message
+                        this.showNotification('Account created successfully! Please check your phone for verification code.', 'success');
+
+                        // Redirect to login or verification page
+                        setTimeout(() => {
+                            window.location.href = './login.html';
+                        }, 1000);
+
+                    } catch (error) {
+                        this.generalError = 'Signup failed. Please check your information and try again.';
+                    } finally {
+                        this.isSubmitting = false;
+                    }
+                },
+
+                signupWithGoogle() {
+                    this.showNotification('Google signup integration coming soon!', 'info');
+                },
+
+                signupWithMicrosoft() {
+                    this.showNotification('Microsoft signup integration coming soon!', 'info');
+                },
+
+                showNotification(message, type) {
+                    // Use global notification system if available
+                    if (window.AdminApp && window.AdminApp.notificationManager) {
+                        window.AdminApp.notificationManager[type](message);
+                    } else {
+                        alert(message);
+                    }
+                }
+            }));
+        });
+    </script>
+</body>
+</html>

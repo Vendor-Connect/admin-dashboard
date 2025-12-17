@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+    <!-- Meta Tags -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Login - Modern Bootstrap Admin Template">
+    <meta name="keywords" content="bootstrap, admin, dashboard, login, authentication">
+    <meta name="author" content="Bootstrap Admin Template">
+
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:title" content="Login - Modern Bootstrap Admin Template">
+    <meta property="og:description" content="Secure login to access your admin dashboard">
+    <meta property="og:type" content="website">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="/assets/icons/favicon.svg">
+    <link rel="icon" type="image/png" href="/assets/icons/favicon.png">
+
+    <!-- Preconnect to external domains -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Title -->
+    <title>Login - StreetMitra Admin</title>
+
+    <!-- Theme Color -->
+    <meta name="theme-color" content="#6366f1">
+
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="/manifest.json">
+</head>
+
+<body data-page="login" class="login-page">
+    <!-- Login Container -->
+    <div class="login-container">
+        <div class="login-wrapper">
+            <!-- Logo Section -->
+            <div class="login-header text-center mb-5">
+                <img src="/assets/images/carrot-logo.svg" alt="Logo" height="60" class="mb-3">
+                <h1 class="h3 mb-2 fw-bold text-primary">Welcome Back</h1>
+                <p class="text-muted">Sign in to your account to continue</p>
+            </div>
+
+            <!-- Login Form -->
+            <div class="login-form-card">
+                <form x-data="loginForm" @submit.prevent="handleLogin()">
+                    <!-- Email Field -->
+                    <div class="mb-3">
+                        <label for="email" class="form-label">Email Address</label>
+                        <div class="input-group">
+                            <span class="input-group-text">
+                                <i class="bi bi-envelope"></i>
+                            </span>
+                            <input type="email"
+                                   class="form-control"
+                                   id="email"
+                                   x-model="form.email"
+                                   placeholder="Enter your email"
+                                   required
+                                   @input="clearError('email')">
+                        </div>
+                        <div x-show="errors.email" class="invalid-feedback d-block" x-text="errors.email"></div>
+                    </div>
+
+                    <!-- Password Field -->
+                    <div class="mb-3">
+                        <label for="password" class="form-label">Password</label>
+                        <div class="input-group">
+                            <span class="input-group-text">
+                                <i class="bi bi-lock"></i>
+                            </span>
+                            <input type="password"
+                                   class="form-control"
+                                   id="password"
+                                   x-model="form.password"
+                                   placeholder="Enter your password"
+                                   required
+                                   @input="clearError('password')">
+                            <button class="btn btn-outline-secondary"
+                                    type="button"
+                                    @click="togglePasswordVisibility()">
+                                <i class="bi" :class="showPassword ? 'bi-eye-slash' : 'bi-eye'"></i>
+                            </button>
+                        </div>
+                        <div x-show="errors.password" class="invalid-feedback d-block" x-text="errors.password"></div>
+                    </div>
+
+                    <!-- Remember Me & Forgot Password -->
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <div class="form-check">
+                            <input class="form-check-input"
+                                   type="checkbox"
+                                   id="rememberMe"
+                                   x-model="form.rememberMe">
+                            <label class="form-check-label" for="rememberMe">
+                                Remember me
+                            </label>
+                        </div>
+                        <a href="#" class="text-decoration-none" @click="showForgotPassword()">Forgot password?</a>
+                    </div>
+
+                    <!-- Login Button -->
+                    <button type="submit"
+                            class="btn btn-primary w-100 mb-3"
+                            :disabled="isSubmitting"
+                            x-text="isSubmitting ? 'Signing in...' : 'Sign In'">
+                        <i class="bi" :class="isSubmitting ? 'bi-hourglass me-2' : 'bi-box-arrow-in-right me-2'"></i>
+                        Sign In
+                    </button>
+
+                    <!-- Error Message -->
+                    <div x-show="generalError" class="alert alert-danger" x-text="generalError"></div>
+                </form>
+
+                <!-- Social Login Options -->
+                <div class="text-center mb-4">
+                    <div class="divider">
+                        <span class="divider-text">or continue with</span>
+                    </div>
+                </div>
+
+                <div class="d-grid gap-2 mb-4">
+                    <button class="btn btn-outline-secondary" @click="loginWithGoogle()">
+                        <i class="bi bi-google me-2"></i>
+                        Continue with Google
+                    </button>
+                    <button class="btn btn-outline-secondary" @click="loginWithMicrosoft()">
+                        <i class="bi bi-microsoft me-2"></i>
+                        Continue with Microsoft
+                    </button>
+                </div>
+
+                <!-- Sign Up Link -->
+                <div class="text-center">
+                    <p class="mb-0">Don't have an account?
+                        <a href="#" class="text-decoration-none fw-bold" @click="showSignUp()">Sign up</a>
+                    </p>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <div class="login-footer text-center mt-4">
+                <p class="text-muted small mb-0">
+
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Forgot Password Modal -->
+    <div class="modal fade" id="forgotPasswordModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Reset Password</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form x-data="forgotPasswordForm" @submit.prevent="handleForgotPassword()">
+                        <div class="mb-3">
+                            <label for="resetEmail" class="form-label">Email Address</label>
+                            <input type="email"
+                                   class="form-control"
+                                   id="resetEmail"
+                                   x-model="email"
+                                   placeholder="Enter your email address"
+                                   required>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100" :disabled="isSubmitting">
+                            <span x-show="!isSubmitting">Send Reset Link</span>
+                            <span x-show="isSubmitting">
+                                <i class="bi bi-hourglass me-2"></i>
+                                Sending...
+                            </span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sign Up Modal -->
+    <div class="modal fade" id="signUpModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Create Account</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form x-data="signUpForm" @submit.prevent="handleSignUp()">
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label for="firstName" class="form-label">First Name</label>
+                                <input type="text"
+                                       class="form-control"
+                                       id="firstName"
+                                       x-model="form.firstName"
+                                       required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="lastName" class="form-label">Last Name</label>
+                                <input type="text"
+                                       class="form-control"
+                                       id="lastName"
+                                       x-model="form.lastName"
+                                       required>
+                            </div>
+                            <div class="col-12">
+                                <label for="signupEmail" class="form-label">Email Address</label>
+                                <input type="email"
+                                       class="form-control"
+                                       id="signupEmail"
+                                       x-model="form.email"
+                                       required>
+                            </div>
+                            <div class="col-12">
+                                <label for="signupPassword" class="form-label">Password</label>
+                                <input type="password"
+                                       class="form-control"
+                                       id="signupPassword"
+                                       x-model="form.password"
+                                       required>
+                            </div>
+                            <div class="col-12">
+                                <label for="confirmPassword" class="form-label">Confirm Password</label>
+                                <input type="password"
+                                       class="form-control"
+                                       id="confirmPassword"
+                                       x-model="form.confirmPassword"
+                                       required>
+                            </div>
+                            <div class="col-12">
+                                <div class="form-check">
+                                    <input class="form-check-input"
+                                           type="checkbox"
+                                           id="agreeTerms"
+                                           x-model="form.agreeTerms"
+                                           required>
+                                    <label class="form-check-label" for="agreeTerms">
+                                        I agree to the <a href="#" class="text-decoration-none">Terms of Service</a> and <a href="#" class="text-decoration-none">Privacy Policy</a>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100 mt-3" :disabled="isSubmitting">
+                            <span x-show="!isSubmitting">Create Account</span>
+                            <span x-show="isSubmitting">
+                                <i class="bi bi-hourglass me-2"></i>
+                                Creating...
+                            </span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script type="module" src="/scripts/main.js"></script>
+    <script>
+        document.addEventListener('alpine:init', () => {
+            // Login Form Component
+            Alpine.data('loginForm', () => ({
+                form: {
+                    email: '',
+                    password: '',
+                    rememberMe: false
+                },
+                errors: {},
+                generalError: '',
+                isSubmitting: false,
+                showPassword: false,
+
+                init() {
+                    // Check for remembered email
+                    const rememberedEmail = localStorage.getItem('rememberedEmail');
+                    if (rememberedEmail) {
+                        this.form.email = rememberedEmail;
+                        this.form.rememberMe = true;
+                    }
+                },
+
+                togglePasswordVisibility() {
+                    this.showPassword = !this.showPassword;
+                    const passwordInput = document.getElementById('password');
+                    passwordInput.type = this.showPassword ? 'text' : 'password';
+                },
+
+                clearError(field) {
+                    if (this.errors[field]) {
+                        this.errors[field] = '';
+                        this.generalError = '';
+                    }
+                },
+
+                validateForm() {
+                    this.errors = {};
+                    this.generalError = '';
+
+                    if (!this.form.email.trim()) {
+                        this.errors.email = 'Email is required';
+                    } else if (!/\S+@\S+\.\S+/.test(this.form.email)) {
+                        this.errors.email = 'Please enter a valid email address';
+                    }
+
+                    if (!this.form.password) {
+                        this.errors.password = 'Password is required';
+                    }
+
+                    return Object.keys(this.errors).length === 0;
+                },
+
+                async handleLogin() {
+                    if (!this.validateForm()) {
+                        return;
+                    }
+
+                    this.isSubmitting = true;
+
+                    try {
+                        const result = await window.AuthManager.login({
+                            email: this.form.email,
+                            password: this.form.password,
+                            rememberMe: this.form.rememberMe
+                        });
+
+                        if (result.success) {
+                            // Show success message
+                            this.showNotification('Login successful! Redirecting...', 'success');
+
+                            // Redirect to dashboard
+                            setTimeout(() => {
+                                window.location.href = './index.html';
+                            }, 1000);
+                        } else {
+                            this.generalError = result.error || 'Login failed. Please check your credentials and try again.';
+                        }
+
+                    } catch (error) {
+                        console.error('Login error:', error);
+                        this.generalError = 'Login failed. Please check your credentials and try again.';
+                    } finally {
+                        this.isSubmitting = false;
+                    }
+                },
+
+                showForgotPassword() {
+                    const modal = new bootstrap.Modal(document.getElementById('forgotPasswordModal'));
+                    modal.show();
+                },
+
+                showSignUp() {
+                    const modal = new bootstrap.Modal(document.getElementById('signUpModal'));
+                    modal.show();
+                },
+
+                loginWithGoogle() {
+                    this.showNotification('Google login integration coming soon!', 'info');
+                },
+
+                loginWithMicrosoft() {
+                    this.showNotification('Microsoft login integration coming soon!', 'info');
+                },
+
+                showNotification(message, type) {
+                    // Use global notification system if available
+                    if (window.AdminApp && window.AdminApp.notificationManager) {
+                        window.AdminApp.notificationManager[type](message);
+                    } else {
+                        alert(message);
+                    }
+                }
+            }));
+
+            // Forgot Password Form Component
+            Alpine.data('forgotPasswordForm', () => ({
+                email: '',
+                isSubmitting: false,
+
+                async handleForgotPassword() {
+                    if (!this.email.trim()) {
+                        return;
+                    }
+
+                    this.isSubmitting = true;
+
+                    try {
+                        // Simulate API call
+                        await new Promise(resolve => setTimeout(resolve, 1500));
+
+                        this.showNotification('Password reset link sent to your email!', 'success');
+
+                        // Close modal
+                        const modal = bootstrap.Modal.getInstance(document.getElementById('forgotPasswordModal'));
+                        modal.hide();
+
+                        this.email = '';
+
+                    } catch (error) {
+                        this.showNotification('Failed to send reset link. Please try again.', 'error');
+                    } finally {
+                        this.isSubmitting = false;
+                    }
+                },
+
+                showNotification(message, type) {
+                    if (window.AdminApp && window.AdminApp.notificationManager) {
+                        window.AdminApp.notificationManager[type](message);
+                    } else {
+                        alert(message);
+                    }
+                }
+            }));
+
+            // Sign Up Form Component
+            Alpine.data('signUpForm', () => ({
+                form: {
+                    firstName: '',
+                    lastName: '',
+                    email: '',
+                    password: '',
+                    confirmPassword: '',
+                    agreeTerms: false
+                },
+                isSubmitting: false,
+
+                validateForm() {
+                    // Basic validation - in a real app, this would be more comprehensive
+                    if (this.form.password !== this.form.confirmPassword) {
+                        this.showNotification('Passwords do not match', 'error');
+                        return false;
+                    }
+                    if (!this.form.agreeTerms) {
+                        this.showNotification('Please agree to the terms and conditions', 'error');
+                        return false;
+                    }
+                    return true;
+                },
+
+                async handleSignUp() {
+                    if (!this.validateForm()) {
+                        return;
+                    }
+
+                    this.isSubmitting = true;
+
+                    try {
+                        // Simulate API call
+                        await new Promise(resolve => setTimeout(resolve, 2000));
+
+                        this.showNotification('Account created successfully! Please check your email to verify your account.', 'success');
+
+                        // Close modal
+                        const modal = bootstrap.Modal.getInstance(document.getElementById('signUpModal'));
+                        modal.hide();
+
+                        // Reset form
+                        this.form = {
+                            firstName: '',
+                            lastName: '',
+                            email: '',
+                            password: '',
+                            confirmPassword: '',
+                            agreeTerms: false
+                        };
+
+                    } catch (error) {
+                        this.showNotification('Failed to create account. Please try again.', 'error');
+                    } finally {
+                        this.isSubmitting = false;
+                    }
+                },
+
+                showNotification(message, type) {
+                    if (window.AdminApp && window.AdminApp.notificationManager) {
+                        window.AdminApp.notificationManager[type](message);
+                    } else {
+                        alert(message);
+                    }
+                }
+            }));
+        });
+    </script>
+</body>
+</html>

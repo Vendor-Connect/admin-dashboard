@@ -1,0 +1,24 @@
+<svg width="200" height="280" viewBox="0 0 200 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Left Leaf -->
+  <path d="M90 75 Q75 60 65 45 Q60 35 70 30 Q80 25 90 35 Q95 45 90 75 Z" fill="#6B8E4E"/>
+  
+  <!-- Right Leaf -->
+  <path d="M110 75 Q125 60 135 45 Q140 35 130 30 Q120 25 110 35 Q105 45 110 75 Z" fill="#7FA04F"/>
+  
+  <!-- Center Stem -->
+  <path d="M95 35 Q100 30 105 35 L105 80 L95 80 Z" fill="#5A7A3C"/>
+  
+  <!-- Main Carrot Body -->
+  <path d="M100 100 Q145 110 155 140 Q160 160 155 180 Q150 210 140 230 Q130 250 100 270 Q70 250 60 230 Q50 210 45 180 Q40 160 45 140 Q55 110 100 100 Z" fill="#F47937"/>
+  
+  <!-- Top Wavy Edge -->
+  <path d="M100 100 Q145 110 155 140 L100 150 L45 140 Q55 110 100 100 Z" fill="#F47937"/>
+  <path d="M45 140 Q60 135 75 138 Q90 140 100 138 Q110 140 125 138 Q140 135 155 140 L155 145 Q140 150 125 148 Q110 145 100 147 Q90 145 75 148 Q60 150 45 145 Z" fill="#F47937" opacity="0.8"/>
+  
+  <!-- Shop/Store Window -->
+  <rect x="75" y="165" width="50" height="35" rx="3" fill="white"/>
+  <line x1="100" y1="165" x2="100" y2="200" stroke="#F47937" stroke-width="3"/>
+  
+  <!-- Location Pin Point -->
+  <circle cx="100" cy="255" r="18" fill="white"/>
+</svg>
